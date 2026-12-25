@@ -2,9 +2,11 @@
 
 An interactive, single-page explainer about how the brain processes music, and why rhythm-heavy genres like rock and metal engage it so strongly.
 
+**[View the live page](https://fara-moeeni.github.io/musical-brain-heavy-rhythm/)**
+
 ## Personal Motivation
 
-Music, particularly heavy metal and its sub-genres, have always fascinated me, not only as a form of artistic expression but also as a complex interaction between sound, emotion, perception, and the human brain.
+Music, particularly heavy metal and its sub-genres, has always fascinated me, not only as a form of artistic expression but also as a complex interaction between sound, emotion, perception, and the human brain.
 
 With my analytical and engineering-oriented mindset, I have always been curious about the mechanisms behind artistic experiences. Why do certain rhythms, riffs, and musical textures resonate with me so deeply? How much of what I perceive has a scientific explanation, and how much is simply a product of my subjective experience?
 
