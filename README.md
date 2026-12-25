@@ -2,6 +2,18 @@
 
 An interactive, single-page explainer about how the brain processes music, and why rhythm-heavy genres like rock and metal engage it so strongly.
 
+## Personal Motivation
+
+Music, particularly heavy metal and its sub-genres, have always fascinated me, not only as a form of artistic expression but also as a complex interaction between sound, emotion, perception, and the human brain.
+
+With my analytical and engineering-oriented mindset, I have always been curious about the mechanisms behind artistic experiences. Why do certain rhythms, riffs, and musical textures resonate with me so deeply? How much of what I perceive has a scientific explanation, and how much is simply a product of my subjective experience?
+
+Daniel J. Levitin's *This Is Your Brain on Music* touches on many of these questions that I have long wanted to explore from a scientific perspective.
+
+I created this interactive project using AI-assisted research, analysis, and development tools to explore these ideas and make them more tangible through visualization and experimentation.
+
+The intention is not to scientifically justify my musical preferences, but rather to challenge my own assumptions, distinguish personal perception from scientific evidence, and better understand the fascinating intersection of music, art, neuroscience, and technology.
+
 ## What's inside
 
 - A six-stage scroll-through of how the brain responds to a riff
