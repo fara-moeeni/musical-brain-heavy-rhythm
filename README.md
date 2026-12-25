@@ -2,7 +2,7 @@
 
 An interactive, single-page explainer about how the brain processes music, and why rhythm-heavy genres like rock and metal engage it so strongly.
 
-**[View the live page](https://fara-moeeni.github.io/musical-brain-heavy-rhythm/)**
+**[View the live page](https://fara-moeeni.github.io/musical-brain-heavy-rhythm/)** · **[نسخهٔ فارسی (Persian)](https://fara-moeeni.github.io/musical-brain-heavy-rhythm/Books_Study.fa.html)**
 
 ## Personal Motivation
 
@@ -25,7 +25,7 @@ The intention is not to scientifically justify my musical preferences, but rathe
 
 ## Run it
 
-Open `Books_Study.html` in a browser, or use Docker:
+Open `Books_Study.html` (English) or `Books_Study.fa.html` (Persian) in a browser, or use Docker:
 
 ```bash
 docker build -t music-study-book .
@@ -40,9 +40,9 @@ The page loads its fonts and the Scrollama library from the web, so it looks bes
 
 This is an independent educational explainer based on ideas from *This Is Your Brain on Music* by Daniel J. Levitin (2006). It is not written by, affiliated with, or endorsed by the author or publisher. The book itself is not included here.
 
-The text was created with Google NotebookLM and then edited with AI assistance. It may contain mistakes, so check the original studies before relying on it. It is not medical advice.
+The text was created with Google NotebookLM and then edited with AI assistance. The Persian version was translated with AI. It may contain mistakes, so check the original studies before relying on it. It is not medical advice.
 
 ## Third-party components
 
 - [Scrollama](https://github.com/russellsamora/scrollama) (MIT License), loaded from jsDelivr
-- EB Garamond, Plus Jakarta Sans and JetBrains Mono (SIL Open Font License), loaded from Google Fonts
+- EB Garamond, Plus Jakarta Sans, JetBrains Mono and Vazirmatn (SIL Open Font License), loaded from Google Fonts
