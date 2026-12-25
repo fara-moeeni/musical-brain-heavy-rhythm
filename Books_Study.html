@@ -1,0 +1,2248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>The Musical Brain on Heavy Rhythm — A Cognitive Neuroscience Explainer</title>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Nocturne style tokens */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      --font-headline: 'EB Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.08), transparent 45%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+
+      /* 3. Shared design_foundation.md tokens */
+      --mint-tint: color-mix(in srgb, var(--data-3) 14%, transparent);
+      --coral-tint: color-mix(in srgb, var(--data-4) 14%, transparent);
+      --mint-border: color-mix(in srgb, var(--data-3) 40%, transparent);
+      --coral-border: color-mix(in srgb, var(--data-4) 40%, transparent);
+      --sky-border: color-mix(in srgb, var(--tertiary) 35%, transparent);
+      --brass-border: color-mix(in srgb, var(--primary) 42%, transparent);
+      --primary-glow-soft: color-mix(in srgb, var(--primary) 18%, transparent);
+      --sky-glow-soft: color-mix(in srgb, var(--tertiary) 16%, transparent);
+
+      --positive: #52d19c;
+      --warning: #e07a5f;
+      --focus: var(--primary);
+
+      /* Narrative type scale */
+      --display-size: clamp(2.5rem, 1.4rem + 4vw, 4.5rem);
+      --headline-size: clamp(1.875rem, 1.25rem + 2vw, 2.65rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.22vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+      overflow-x: clip;
+    }
+    .wrap * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3 {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 { font-size: var(--display-size); }
+    h1 em, h2 em { font-style: italic; font-weight: 400; color: var(--primary); }
+    h2 { font-size: var(--headline-size); }
+    h3 { font-size: var(--subhead-size); }
+    p { margin: 0 0 var(--space-md) 0; max-width: 65ch; }
+    p:last-child { margin-bottom: 0; }
+
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+    .mono-val {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+    }
+
+    /* Nocturne panels and observation wells */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .panel-low {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid var(--sky-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: var(--brass-border);
+    }
+    .badge-mint {
+      background: var(--mint-tint);
+      color: var(--data-3);
+      border-color: var(--mint-border);
+    }
+    .badge-coral {
+      background: var(--coral-tint);
+      color: var(--data-4);
+      border-color: var(--coral-border);
+    }
+
+    /* Hero section */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-2xl) 0 var(--space-xl);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: end;
+    }
+    .hero-title-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .hero-lede {
+      font-size: clamp(1.1rem, 1rem + 0.35vw, 1.25rem);
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+      line-height: 1.6;
+    }
+    .hero-scope-note {
+      border-left: 2px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+    .hero-scope-note .coord-label {
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .hero-scope-note p {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+      padding-top: var(--space-lg);
+      border-top: var(--hairline);
+    }
+    .hero-stat {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .hero-stat-num {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: clamp(1.85rem, 1.3rem + 1.5vw, 2.5rem);
+      line-height: 1.05;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .hero-stat-desc {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    /* Section framing */
+    .section-band {
+      padding: var(--space-2xl) 0;
+      border-bottom: var(--hairline);
+    }
+    .section-band:last-of-type {
+      border-bottom: none;
+    }
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-xl);
+      max-width: 68ch;
+    }
+    .section-head p {
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+    }
+
+    /* Sticky Scrollytelling (PIN CORE preserved) */
+    .scrolly {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .scrolly-graphic {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin: 0;
+      padding: var(--space-md) 0;
+    }
+    .steps {
+      padding: 18vh 0 24vh;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .step {
+      min-height: 62vh;
+      display: grid;
+      align-content: center;
+    }
+    .step-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      opacity: 0.45;
+      transform: translateY(8px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+      cursor: pointer;
+    }
+    .step-card:hover {
+      opacity: 0.78;
+      border-color: var(--outline);
+    }
+    .step.is-active .step-card {
+      opacity: 1;
+      transform: none;
+      background: var(--surface-container);
+      border-color: var(--primary);
+    }
+    .step-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .step-card h3 {
+      margin-bottom: var(--space-sm);
+      font-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.7rem);
+    }
+    .step-card p {
+      color: var(--on-surface-variant);
+      font-size: 0.98rem;
+      line-height: 1.6;
+    }
+    .step-evidence {
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+
+    /* Brain Observatory Canvas inside sticky figure */
+    .brain-stage {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .brain-stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .brain-svg-wrap {
+      min-height: 360px;
+      position: relative;
+      padding: var(--space-sm);
+    }
+    .brain-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      min-height: 340px;
+    }
+    .brain-gridline {
+      stroke: var(--outline-variant);
+      stroke-width: 1;
+      stroke-dasharray: 3 4;
+    }
+    .brain-cortex-shell {
+      fill: var(--surface-container-low);
+      stroke: var(--outline);
+      stroke-width: 1.5;
+    }
+    .brain-sulci {
+      fill: none;
+      stroke: var(--outline-variant);
+      stroke-width: 1.15;
+    }
+    .pathway-base {
+      fill: none;
+      stroke: var(--outline-variant);
+      stroke-width: 2;
+      stroke-dasharray: 4 4;
+      opacity: 0.6;
+    }
+    .pathway-active {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 2.75;
+      stroke-linecap: round;
+      opacity: 0;
+      transition: opacity var(--dur-long) var(--ease-out);
+    }
+    .pathway-active.is-lit {
+      opacity: 0.95;
+    }
+    .pathway-sky {
+      stroke: var(--tertiary);
+    }
+    .pathway-mint {
+      stroke: var(--data-3);
+    }
+
+    .region-node {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .region-shape {
+      fill: var(--surface-container-high);
+      stroke: var(--outline);
+      stroke-width: 1.5;
+      transition: fill var(--dur-short) var(--ease-out),
+                  stroke var(--dur-short) var(--ease-out),
+                  stroke-width var(--dur-short) var(--ease-out);
+    }
+    .region-node:hover .region-shape,
+    .region-node:focus-visible .region-shape {
+      stroke: var(--on-surface);
+      stroke-width: 2.25;
+    }
+    .region-node.is-highlighted .region-shape {
+      stroke-width: 2.5;
+    }
+    .region-node[data-accent="brass"].is-highlighted .region-shape {
+      fill: var(--brass-tint);
+      stroke: var(--primary);
+    }
+    .region-node[data-accent="sky"].is-highlighted .region-shape {
+      fill: var(--sky-tint);
+      stroke: var(--tertiary);
+    }
+    .region-node[data-accent="mint"].is-highlighted .region-shape {
+      fill: var(--mint-tint);
+      stroke: var(--data-3);
+    }
+    .region-node[data-accent="coral"].is-highlighted .region-shape {
+      fill: var(--coral-tint);
+      stroke: var(--data-4);
+    }
+    .region-label-svg {
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 500;
+      fill: var(--on-surface-variant);
+      letter-spacing: 0.04em;
+      pointer-events: none;
+    }
+    .region-node.is-highlighted .region-label-svg {
+      fill: var(--on-surface);
+      font-weight: 600;
+    }
+    .leader-line {
+      stroke: var(--outline);
+      stroke-width: 1;
+      fill: none;
+      pointer-events: none;
+    }
+    .region-node.is-highlighted .leader-line {
+      stroke: var(--primary);
+    }
+
+    .cascade-telemetry {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+    }
+    .telemetry-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .telemetry-val {
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      color: var(--on-surface);
+    }
+    .cascade-bar-track {
+      height: 4px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .cascade-bar-fill {
+      height: 100%;
+      width: 16.6%;
+      background: var(--primary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Interactive Region Explorer */
+    .explorer-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .region-selector-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+    }
+    .region-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      width: 100%;
+      min-height: 52px;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-body);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .region-btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .region-btn.is-selected {
+      background: var(--surface-container);
+      border-color: var(--primary);
+      box-shadow: var(--panel-highlight);
+    }
+    .region-btn-title {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 500;
+      display: block;
+      line-height: 1.2;
+    }
+    .region-btn-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+      margin-top: 2px;
+    }
+    .region-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      flex-shrink: 0;
+    }
+    .dot-brass { background: var(--primary); }
+    .dot-sky { background: var(--tertiary); }
+    .dot-mint { background: var(--data-3); }
+    .dot-coral { background: var(--data-4); }
+
+    .region-detail-card {
+      container-type: inline-size;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .detail-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+    .detail-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    @container (max-width: 520px) {
+      .detail-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+    .detail-block h4 {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .detail-block p {
+      font-size: 0.96rem;
+      color: var(--on-surface-variant);
+      line-height: 1.58;
+    }
+    .detail-heavy-box {
+      background: var(--primary-container);
+      border: 1px solid var(--brass-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .detail-heavy-box h4 {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .detail-heavy-box p {
+      color: var(--on-primary-container);
+      font-size: 0.96rem;
+      line-height: 1.58;
+    }
+    .outcome-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Interactive Acoustic & Groove Lab */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .lab-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      justify-content: space-between;
+    }
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      cursor: pointer;
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--on-surface-variant);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn.is-active {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 180px;
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 36px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    select.nocturne-select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+
+    .viz-box {
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .viz-svg {
+      width: 100%;
+      height: 200px;
+      display: block;
+    }
+    .beat-pip {
+      fill: var(--surface-container-high);
+      stroke: var(--outline);
+      stroke-width: 1.5;
+      transition: fill var(--dur-micro) var(--ease-out), stroke var(--dur-micro) var(--ease-out);
+    }
+    .beat-pip.is-strong {
+      stroke: var(--tertiary);
+    }
+    .beat-pip.is-now {
+      fill: var(--primary);
+      stroke: var(--primary);
+    }
+    .beat-pip.is-violated.is-now {
+      fill: var(--data-4);
+      stroke: var(--data-4);
+    }
+    .harm-bar {
+      fill: var(--tertiary);
+      transition: height var(--dur-short) var(--ease-out), y var(--dur-short) var(--ease-out);
+    }
+    .harm-bar-fund {
+      fill: var(--primary);
+    }
+
+    .tap-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      min-height: 1.5em;
+    }
+
+    /* Positive Effects Grid */
+    .effects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .effect-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .effect-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+    .effect-card p {
+      font-size: 0.96rem;
+      color: var(--on-surface-variant);
+    }
+    .effect-circuit {
+      margin-top: auto;
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+
+    /* Rock & Metal + Scope Section */
+    .split-essay {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .mechanism-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .mechanism-item {
+      padding-left: var(--space-md);
+      border-left: 2px solid var(--outline);
+    }
+    .mechanism-item h3 {
+      font-size: 1.25rem;
+      margin-bottom: var(--space-xs);
+    }
+    .mechanism-item p {
+      font-size: 0.96rem;
+      color: var(--on-surface-variant);
+    }
+
+    .scope-panel {
+      background: var(--surface-container-low);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .scope-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    .scope-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      text-align: left;
+      padding: var(--space-sm) var(--space-sm) var(--space-sm) 0;
+      border-bottom: var(--hairline-strong);
+    }
+    .scope-table td {
+      padding: var(--space-sm) var(--space-sm) var(--space-sm) 0;
+      border-bottom: var(--hairline);
+      color: var(--on-surface-variant);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+    .scope-table tr:last-child td {
+      border-bottom: none;
+    }
+    .scope-table td:first-child {
+      color: var(--on-surface);
+      font-weight: 500;
+      width: 34%;
+    }
+
+    /* Collapsible References & Citations */
+    details.sources-drawer {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+    details.sources-drawer summary {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+    }
+    details.sources-drawer summary::-webkit-details-marker { display: none; }
+    .sources-list {
+      margin: var(--space-md) 0 0 0;
+      padding-left: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+    .sources-list li { margin-bottom: var(--space-xs); }
+
+    footer {
+      padding: var(--space-xl) 0 var(--space-2xl);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      border-top: var(--hairline);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .scrolly,
+      .explorer-layout,
+      .lab-grid,
+      .split-essay {
+        grid-template-columns: 1fr;
+      }
+      .scrolly-graphic {
+        height: auto;
+        min-height: 420px;
+        position: sticky;
+        top: 0;
+        background: var(--background);
+        z-index: 5;
+        border-bottom: var(--hairline);
+        padding: var(--space-sm) 0;
+      }
+      .steps {
+        padding: var(--space-lg) 0 var(--space-xl);
+      }
+      .step {
+        min-height: 48vh;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wrap { padding: 0 var(--space-md); }
+      .hero-stats { grid-template-columns: 1fr; }
+      .cascade-telemetry { grid-template-columns: 1fr; }
+      .detail-columns { grid-template-columns: 1fr; }
+      .brain-svg-wrap { min-height: 280px; }
+      .brain-svg { min-height: 260px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero-header">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-title-block">
+          <div class="deck-brass">Cognitive Neuroscience · Grounded in This Is Your Brain on Music</div>
+          <h1>The Musical Brain on <em>Heavy</em> Rhythm</h1>
+          <p class="hero-lede">
+            Music does not live in one hemisphere. It draws on a network spread across the brain, connecting the cerebellum’s ancient timing circuits with frontal prediction, emotional memory, and dopamine-driven reward.
+          </p>
+        </div>
+        <aside class="hero-scope-note" aria-label="Source scope note">
+          <span class="coord-label">About This Explainer</span>
+          <p>
+            This independent explainer is based on ideas from <em>This Is Your Brain on Music</em> by Daniel J. Levitin. The book does not cite separate clinical trials isolating heavy metal’s mental health benefits; instead, it explains the underlying neural circuits—and why rhythm-and-melody-driven genres like rock and heavy metal engage them so powerfully.
+          </p>
+        </aside>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="coord-label">Cerebellar Neuron Density</span>
+          <span class="hero-stat-num">50–80%</span>
+          <span class="hero-stat-desc">of the brain’s neurons reside in the cerebellum, though it accounts for just 10% of brain weight.</span>
+        </div>
+        <div class="hero-stat">
+          <span class="coord-label">Syntactic Processing Window</span>
+          <span class="hero-stat-num">150–400 ms</span>
+          <span class="hero-stat-desc">EEG/MEG latency for processing musical structure in frontal regions near Broca’s area.</span>
+        </div>
+        <div class="hero-stat">
+          <span class="coord-label">Pitch &amp; Rhythm Universals</span>
+          <span class="hero-stat-num">2 : 1</span>
+          <span class="hero-stat-desc">Frequency ratio of the octave and duration ratio of fundamental rhythmic subdivisions across cultures.</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECTION 1: STICKY SCROLLYTELLING NEURAL CASCADE -->
+    <section class="section-band" id="cascade-section" aria-labelledby="cascade-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="coord-label">01 · Functional &amp; Effective Connectivity</span>
+          <h2 id="cascade-heading">How a single riff triggers a <em>whole-brain</em> cascade</h2>
+          <p>
+            Using high-resolution fMRI and connectivity analysis, Vinod Menon and Daniel Levitin traced how listening to music engages connected regions in sequence, from the auditory cortex through frontal structure-tracking areas to the reward system, with the cerebellum and basal ganglia active throughout. Scroll through the six stages or click any brain region on the atlas.
+          </p>
+        </div>
+
+        <div class="scrolly">
+          <figure class="scrolly-graphic" aria-label="Interactive sagittal brain schematic showing active neural pathways">
+            <div class="panel brain-stage">
+              <div class="brain-stage-header">
+                <span class="coord-label" id="atlas-step-coord">STAGE 01 / 06 · FEATURE EXTRACTION</span>
+                <span class="badge badge-brass" id="atlas-active-badge">Auditory Cortex (A1)</span>
+              </div>
+
+              <div class="observation-well brain-svg-wrap">
+                <svg class="brain-svg" viewBox="0 0 620 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sagittal and subcortical brain diagram">
+                  <!-- Coordinate gridlines -->
+                  <line x1="40" y1="60" x2="580" y2="60" class="brain-gridline"/>
+                  <line x1="40" y1="160" x2="580" y2="160" class="brain-gridline"/>
+                  <line x1="40" y1="260" x2="580" y2="260" class="brain-gridline"/>
+                  <line x1="40" y1="360" x2="580" y2="360" class="brain-gridline"/>
+                  <line x1="160" y1="30" x2="160" y2="395" class="brain-gridline"/>
+                  <line x1="310" y1="30" x2="310" y2="395" class="brain-gridline"/>
+                  <line x1="460" y1="30" x2="460" y2="395" class="brain-gridline"/>
+
+                  <!-- Outer cortical silhouette (facing left: frontal left, occipital right) -->
+                  <path class="brain-cortex-shell" d="M 108 242 C 92 215, 96 162, 128 122 C 166 74, 232 48, 315 48 C 405 48, 488 86, 526 154 C 552 200, 546 258, 508 286 C 472 312, 434 304, 405 314 C 378 323, 355 304, 326 296 C 288 285, 240 296, 198 284 C 154 271, 122 266, 108 242 Z"/>
+                  <!-- Subtle cortical folds -->
+                  <path class="brain-sulci" d="M 176 94 C 194 128, 224 134, 246 116"/>
+                  <path class="brain-sulci" d="M 272 56 C 282 95, 268 134, 286 164"/>
+                  <path class="brain-sulci" d="M 358 58 C 366 96, 392 120, 424 114"/>
+                  <path class="brain-sulci" d="M 454 114 C 468 148, 496 162, 522 162"/>
+                  <path class="brain-sulci" d="M 218 228 C 254 218, 298 224, 344 240"/>
+
+                  <!-- Brain stem -->
+                  <path class="brain-cortex-shell" d="M 304 294 C 314 334, 318 366, 320 398 L 364 398 C 364 364, 368 332, 376 306 Z"/>
+
+                  <!-- Base neural pathways -->
+                  <path d="M 342 372 Q 396 346 436 318" class="pathway-base"/>
+                  <path d="M 342 360 Q 320 278 308 214" class="pathway-base"/>
+                  <path d="M 308 214 Q 246 196 184 196" class="pathway-base"/>
+                  <path d="M 436 318 Q 305 292 184 204" class="pathway-base"/>
+                  <path d="M 184 204 Q 238 228 292 246" class="pathway-base"/>
+                  <path d="M 292 246 Q 262 214 236 188" class="pathway-base"/>
+                  <path d="M 436 318 Q 355 212 316 94" class="pathway-base"/>
+
+                  <!-- Active illuminated pathways -->
+                  <path id="path-ear-a1" d="M 342 360 Q 320 278 308 214" class="pathway-active pathway-sky"/>
+                  <path id="path-ear-cereb" d="M 342 372 Q 396 346 436 318" class="pathway-active"/>
+                  <path id="path-a1-frontal" d="M 308 214 Q 246 196 184 196" class="pathway-active pathway-sky"/>
+                  <path id="path-cereb-frontal" d="M 436 318 Q 305 292 184 204" class="pathway-active"/>
+                  <path id="path-frontal-limbic" d="M 184 204 Q 238 228 292 246" class="pathway-active pathway-mint"/>
+                  <path id="path-limbic-nac" d="M 292 246 Q 262 214 236 188" class="pathway-active"/>
+                  <path id="path-cereb-motor" d="M 436 318 Q 355 212 316 94" class="pathway-active pathway-sky"/>
+
+                  <!-- Interactive Brain Regions -->
+                  <!-- 1. Auditory Cortex (A1 / Superior Temporal) -->
+                  <g class="region-node" id="svg-node-auditory" data-region="auditory" data-accent="sky" tabindex="0" role="button" aria-label="Auditory Cortex and Superior Temporal Gyrus" onclick="selectExplorerRegion('auditory', true)">
+                    <ellipse cx="312" cy="212" rx="46" ry="22" class="region-shape"/>
+                    <polyline points="312,190 342,148 390,148" class="leader-line"/>
+                    <text x="396" y="152" class="region-label-svg">AUDITORY CORTEX (A1)</text>
+                  </g>
+
+                  <!-- 2. Frontal Lobes (BA44 / BA47 / DLPFC) -->
+                  <g class="region-node" id="svg-node-frontal" data-region="frontal" data-accent="sky" tabindex="0" role="button" aria-label="Inferior Frontal Cortex BA44 and BA47" onclick="selectExplorerRegion('frontal', true)">
+                    <path d="M 136 168 C 148 134, 192 126, 224 148 C 232 178, 212 222, 168 228 C 140 226, 128 196, 136 168 Z" class="region-shape"/>
+                    <polyline points="154,140 124,96 52,96" class="leader-line"/>
+                    <text x="52" y="88" class="region-label-svg">FRONTAL (BA44/47)</text>
+                  </g>
+
+                  <!-- 3. Cerebellum -->
+                  <g class="region-node" id="svg-node-cerebellum" data-region="cerebellum" data-accent="brass" tabindex="0" role="button" aria-label="Cerebellum and Vermis" onclick="selectExplorerRegion('cerebellum', true)">
+                    <path d="M 384 316 C 396 292, 444 286, 484 304 C 504 318, 502 356, 470 370 C 430 384, 386 356, 384 316 Z" class="region-shape"/>
+                    <path d="M 402 318 Q 442 312 480 322 M 398 336 Q 442 332 482 342 M 408 352 Q 444 352 468 358" class="brain-sulci"/>
+                    <polyline points="478,358 510,382 545,382" class="leader-line"/>
+                    <text x="454" y="400" class="region-label-svg">CEREBELLUM</text>
+                  </g>
+
+                  <!-- 4. Hippocampus -->
+                  <g class="region-node" id="svg-node-hippocampus" data-region="hippocampus" data-accent="mint" tabindex="0" role="button" aria-label="Hippocampus" onclick="selectExplorerRegion('hippocampus', true)">
+                    <path d="M 274 260 C 292 232, 336 226, 356 244 C 362 254, 344 268, 326 264 C 310 260, 294 274, 274 260 Z" class="region-shape"/>
+                    <polyline points="350,256 410,256 446,256" class="leader-line"/>
+                    <text x="452" y="260" class="region-label-svg">HIPPOCAMPUS</text>
+                  </g>
+
+                  <!-- 5. Amygdala -->
+                  <g class="region-node" id="svg-node-amygdala" data-region="amygdala" data-accent="coral" tabindex="0" role="button" aria-label="Amygdala" onclick="selectExplorerRegion('amygdala', true)">
+                    <ellipse cx="262" cy="252" rx="16" ry="12" class="region-shape"/>
+                    <polyline points="256,264 218,342 150,342" class="leader-line"/>
+                    <text x="72" y="346" class="region-label-svg">AMYGDALA</text>
+                  </g>
+
+                  <!-- 6. Nucleus Accumbens (Ventral Striatum) -->
+                  <g class="region-node" id="svg-node-accumbens" data-region="accumbens" data-accent="brass" tabindex="0" role="button" aria-label="Nucleus Accumbens and Ventral Striatum" onclick="selectExplorerRegion('accumbens', true)">
+                    <circle cx="236" cy="186" r="16" class="region-shape"/>
+                    <polyline points="224,174 188,128 188,48" class="leader-line"/>
+                    <text x="52" y="44" class="region-label-svg">NUCLEUS ACCUMBENS (NAc)</text>
+                  </g>
+
+                  <!-- 7. Motor & Sensory Cortex -->
+                  <g class="region-node" id="svg-node-motor" data-region="motor" data-accent="sky" tabindex="0" role="button" aria-label="Motor and Sensory Cortex" onclick="selectExplorerRegion('motor', true)">
+                    <path d="M 294 60 C 314 54, 340 56, 354 68 C 350 96, 342 126, 326 138 C 308 134, 294 98, 294 60 Z" class="region-shape"/>
+                    <polyline points="348,74 398,44 434,44" class="leader-line"/>
+                    <text x="440" y="48" class="region-label-svg">MOTOR CORTEX</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="cascade-bar-track" aria-hidden="true">
+                <div class="cascade-bar-fill" id="cascade-progress"></div>
+              </div>
+
+              <div class="cascade-telemetry">
+                <div class="telemetry-cell">
+                  <span class="coord-label">Mechanism</span>
+                  <span class="telemetry-val" id="tel-mechanism">Bottom-Up Decomposition</span>
+                </div>
+                <div class="telemetry-cell">
+                  <span class="coord-label">Neurochemistry / Signal</span>
+                  <span class="telemetry-val" id="tel-signal">Tonotopic Firing (A1)</span>
+                </div>
+                <div class="telemetry-cell">
+                  <span class="coord-label">Outcome Link</span>
+                  <span class="telemetry-val" id="tel-outcome">Pitch, Timbre &amp; Grouping</span>
+                </div>
+              </div>
+            </div>
+          </figure>
+
+          <div class="steps" id="cascade-steps"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE BRAIN REGION EXPLORER -->
+    <section class="section-band" id="explorer-section" aria-labelledby="explorer-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="coord-label">02 · Subcortical &amp; Cortical Anatomy</span>
+          <h2 id="explorer-heading">Explore the key brain hubs behind <em>mood, memory, and movement</em></h2>
+          <p>
+            Select any region below to examine its specific role in musical processing, its anatomical connections, and why heavily rhythmic, timbrally dense genres drive strong responses across the network.
+          </p>
+        </div>
+
+        <div class="explorer-layout">
+          <div class="region-selector-list" id="region-selector-list" role="tablist" aria-label="Brain regions"></div>
+
+          <div class="panel region-detail-card" id="region-detail-card" role="tabpanel" aria-live="polite">
+            <div class="detail-top">
+              <div>
+                <span class="coord-label" id="detail-coord">HINDBRAIN · TIMING &amp; EMOTION</span>
+                <h3 id="detail-title" style="font-size: clamp(1.5rem, 1.25rem + 0.8vw, 2rem); margin-top: var(--space-xs);">Cerebellum &amp; Vermis</h3>
+              </div>
+              <div class="outcome-tags" id="detail-tags"></div>
+            </div>
+
+            <div class="detail-columns">
+              <div class="detail-block">
+                <h4>Primary Neural Role</h4>
+                <p id="detail-role"></p>
+              </div>
+              <div class="detail-block">
+                <h4>Connections &amp; Evidence</h4>
+                <p id="detail-evidence"></p>
+              </div>
+            </div>
+
+            <div class="detail-heavy-box">
+              <h4>Why Rock &amp; Heavy Metal Engage This Hub</h4>
+              <p id="detail-heavy"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: INTERACTIVE ACOUSTIC & GROOVE WORKBENCH -->
+    <section class="section-band" id="workbench-section" aria-labelledby="workbench-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="coord-label">03 · Interactive Acoustic &amp; Groove Workbench</span>
+          <h2 id="workbench-heading">Test how <em>groove violations</em> and <em>overtone timbre</em> stimulate the brain</h2>
+          <p>
+            Levitin identifies two perceptual engines behind rock and metal’s grip on listeners: subtle timing deviations from an internal pulse (“groove”) and distinctive overtone profiles (“timbre”). Use the synthesized Web Audio benches below to hear and visualize both mechanisms directly.
+          </p>
+        </div>
+
+        <div class="lab-grid">
+          <!-- Bench 1: Groove & Cerebellar Prediction -->
+          <div class="panel lab-panel">
+            <div>
+              <div class="step-meta">
+                <span class="coord-label">Bench A · Cerebellar Synchronization</span>
+                <span class="badge" id="groove-mode-badge">Driving Rock 4/4</span>
+              </div>
+              <h3>Pulse, Meter &amp; Groove Engine</h3>
+              <p style="color: var(--on-surface-variant); font-size: 0.95rem; margin-top: var(--space-xs);">
+                Compare a rigid machine grid against subtle human micro-timing and syncopated riff anticipation. As Levitin writes, organized sound without some element of the unexpected is “emotionally flat and robotic.”
+              </p>
+            </div>
+
+            <div class="control-row">
+              <button type="button" class="btn btn-primary" id="btn-groove-toggle" onclick="toggleGroove()">Start Groove</button>
+              <button type="button" class="btn" id="btn-tap-beat" onclick="recordTap()">Tap Along (Foot-Tap)</button>
+            </div>
+
+            <div class="control-row">
+              <div class="field-group">
+                <label class="field-label" for="groove-profile-select"><span>Rhythmic Profile</span></label>
+                <select class="nocturne-select" id="groove-profile-select" onchange="setGrooveProfile(this.value)">
+                  <option value="robotic">Robotic Grid (0 ms deviation)</option>
+                  <option value="rock" selected>Driving Rock Anthem (Strong 1 &amp; 3 + subtle push)</option>
+                  <option value="metal">Syncopated Metal Riff (Anticipatory accents + heavy downbeat)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="tempo-slider"><span>Tempo</span><span class="mono-val" id="tempo-readout">116 BPM</span></label>
+                <input type="range" id="tempo-slider" min="72" max="160" value="116" oninput="setTempo(this.value)">
+              </div>
+            </div>
+
+            <div class="observation-well viz-box">
+              <svg class="viz-svg" viewBox="0 0 500 180" xmlns="http://www.w3.org/2000/svg" id="groove-svg" aria-label="16-step beat grid and cerebellar prediction wave">
+                <text x="14" y="24" class="region-label-svg">16-STEP METRICAL PULSE (4/4 MEASURE)</text>
+                <g id="beat-pips-group"></g>
+                <text x="14" y="102" class="region-label-svg">CEREBELLAR PREDICTION VS. TIMING OFFSET</text>
+                <line x1="14" y1="138" x2="486" y2="138" class="brain-gridline"/>
+                <path id="groove-wave-path" d="M 14 138 L 486 138" fill="none" stroke="var(--tertiary)" stroke-width="2"/>
+                <text x="14" y="170" class="region-label-svg" id="groove-svg-note">Press Start Groove to hear synthesized drum &amp; bass pulse.</text>
+              </svg>
+            </div>
+
+            <div class="tap-status" id="tap-status" aria-live="polite">
+              Tap-along readout: press Start Groove, then tap the button on strong beats to test cerebellar tempo tracking.
+            </div>
+          </div>
+
+          <!-- Bench 2: Timbre & Harmonic Overtones -->
+          <div class="panel lab-panel">
+            <div>
+              <div class="step-meta">
+                <span class="coord-label">Bench B · Auditory Grouping &amp; Timbre</span>
+                <span class="badge badge-brass" id="timbre-mode-badge">Distorted Electric</span>
+              </div>
+              <h3>Overtone Series &amp; Guitar Saturation</h3>
+              <p style="color: var(--on-surface-variant); font-size: 0.95rem; margin-top: var(--space-xs);">
+                A single plucked or distorted guitar note contains integer multiples of its fundamental frequency. The auditory system fuses those harmonics into one timbre—giving distorted guitars their signature density.
+              </p>
+            </div>
+
+            <div class="control-row">
+              <button type="button" class="btn btn-primary" id="btn-play-tone" onclick="playTimbreSample()">Play Plucked Tone</button>
+              <button type="button" class="btn" id="btn-play-chord" onclick="playPowerRiff()">Play 3-Note Power Riff</button>
+            </div>
+
+            <div class="control-row">
+              <div class="field-group">
+                <label class="field-label" for="timbre-preset-select"><span>Timbre Profile</span></label>
+                <select class="nocturne-select" id="timbre-preset-select" onchange="setTimbrePreset(this.value)">
+                  <option value="sine">Pure Sine Wave (Fundamental Only)</option>
+                  <option value="clean">Clean Acoustic / Electric Guitar</option>
+                  <option value="overdrive">Overdriven Rock Crunch</option>
+                  <option value="metal" selected>Saturated Heavy Metal Guitar</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="fund-select"><span>Fundamental Pitch</span></label>
+                <select class="nocturne-select" id="fund-select" onchange="setFundamental(this.value)">
+                  <option value="82.41">E2 (82.4 Hz · Low Guitar E)</option>
+                  <option value="110" selected>A2 (110.0 Hz · Open A String)</option>
+                  <option value="146.83">D3 (146.8 Hz · Open D String)</option>
+                  <option value="220">A3 (220.0 Hz · Levitin Sax/Violin Example)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-group" style="flex: 0 0 auto;">
+              <label class="field-label" for="drive-slider"><span>Overtone Saturation / Upper Harmonic Energy</span><span class="mono-val" id="drive-readout">85%</span></label>
+              <input type="range" id="drive-slider" min="0" max="100" value="85" oninput="setDrive(this.value)">
+            </div>
+
+            <div class="observation-well viz-box">
+              <svg class="viz-svg" viewBox="0 0 500 180" xmlns="http://www.w3.org/2000/svg" id="spectrum-svg" aria-label="Harmonic overtone series bar chart">
+                <text x="14" y="22" class="region-label-svg">OVERTONE AMPLITUDE SPECTRUM (1f FUNDAMENTAL TO 8f)</text>
+                <line x1="20" y1="146" x2="480" y2="146" class="brain-gridline"/>
+                <g id="harmonics-bars-group"></g>
+              </svg>
+            </div>
+
+            <div class="tap-status" id="timbre-status">
+              Fundamental 110.0 Hz with harmonics at 220, 330, 440, 550, 660, 770, 880 Hz fused into one perceived pitch.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: POSITIVE EFFECTS MECHANISM MAP -->
+    <section class="section-band" id="effects-section" aria-labelledby="effects-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="coord-label">04 · Five Neural Outcomes</span>
+          <h2 id="effects-heading">How musical structure translates into <em>mood, memory, plasticity, and motion</em></h2>
+          <p>
+            Levitin stresses that musical elements rarely act in isolation. Rhythm, groove, repetition, and melody–rhythm unity recruit overlapping neural circuits to produce five distinct cognitive and emotional effects.
+          </p>
+        </div>
+
+        <div class="effects-grid">
+          <article class="panel effect-card">
+            <div class="effect-card-top">
+              <span class="coord-label">01 · Mood Regulation</span>
+              <span class="badge badge-coral">Amygdala + Cerebellum</span>
+            </div>
+            <h3>Emotional Arousal &amp; Valence</h3>
+            <p>
+              Fast tempos tend to signal excitement or happiness while slow tempos signal calm or sadness; pitch height matters too, with high notes often heard as exciting and low ones as sad. Imaging work links emotionally engaging music to amygdala activity, and Jeremy Schmahmann mapped pathways connecting the cerebellum with the brain’s emotional centers.
+            </p>
+            <div class="effect-circuit">Trigger: Tempo + Pitch Height + Organized Harmonic Tension</div>
+          </article>
+
+          <article class="panel effect-card">
+            <div class="effect-card-top">
+              <span class="coord-label">02 · Reward Cascade</span>
+              <span class="badge badge-brass">Dopamine + Opioids</span>
+            </div>
+            <h3>Dopamine Release &amp; “Chills”</h3>
+            <p>
+              When frontal syntax regions (BA44/BA47) track a riff or chord sequence and the music either fulfills or artfully violates expectations, the mesolimbic system fires—releasing dopamine in the nucleus accumbens and engaging opioid transmission. Goldstein (1980) reported that naloxone, an opioid blocker, can reduce musical chills.
+            </p>
+            <div class="effect-circuit">Trigger: Frontal Expectation -> Groove Violation -> NAc Firing</div>
+          </article>
+
+          <article class="panel effect-card">
+            <div class="effect-card-top">
+              <span class="coord-label">03 · Episodic Binding</span>
+              <span class="badge badge-mint">Hippocampus + Amygdala</span>
+            </div>
+            <h3>High-Fidelity &amp; Multiple-Trace Memory</h3>
+            <p>
+              Because the amygdala sits directly beside the hippocampus, emotional music stamps high-fidelity memory traces. Nonmusicians recall favorite rock and pop songs within a remarkably tight range of their original recorded tempo and key—preserving vocal rasp, syncopation, and timbral detail via multiple-trace retrieval.
+            </p>
+            <div class="effect-circuit">Trigger: Skillful Repetition + Emotional Tagging + Timbral Hooks</div>
+          </article>
+
+          <article class="panel effect-card">
+            <div class="effect-card-top">
+              <span class="coord-label">04 · Structural Rewiring</span>
+              <span class="badge">Corpus Callosum + Gray Matter</span>
+            </div>
+            <h3>Neuroplasticity &amp; Bilateral Circuits</h3>
+            <p>
+              Active musical engagement reorganizes neural tissue. Neuroimaging by Gottfried Schlaug shows musicians develop a larger anterior corpus callosum connecting left and right hemispheres and increased cerebellar gray matter. Other studies associate musical training with more numerous, denser synapses. Early music lessons, even short ones, may also have lasting effects on how the brain handles music.
+            </p>
+            <div class="effect-circuit">Trigger: Caring + Attention + 10,000-Hour Distributed Consolidation</div>
+          </article>
+
+          <article class="panel effect-card">
+            <div class="effect-card-top">
+              <span class="coord-label">05 · Motor Entrainment</span>
+              <span class="badge badge-brass">Basal Ganglia + Motor Strip</span>
+            </div>
+            <h3>Synchronized Movement &amp; Social Bonding</h3>
+            <p>
+              From Sotho villagers who treat singing and dancing as a single verb (<em>ho bina</em>) to rock crowds moving in unison, rhythm drives physical entrainment. The cerebellum sets internal oscillators synchronized to external beats while the basal ganglia (which Gerald Edelman called “the organs of succession”), motor cortex, and mirror neurons translate sound into shared bodily motion.
+            </p>
+            <div class="effect-circuit">Trigger: Steady Meter + Heavy Downbeat + Visual/Auditory Mirroring</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: ROCK & HEAVY METAL + HONEST SCOPE BOUNDARY -->
+    <section class="section-band" id="rock-metal-section" aria-labelledby="rock-metal-heading">
+      <div class="wrap">
+        <div class="split-essay">
+          <div>
+            <span class="coord-label">05 · Genre Mechanics</span>
+            <h2 id="rock-metal-heading" style="margin-top: var(--space-xs);">Why rock and heavy metal strongly engage these <em>neural circuits</em></h2>
+            <p style="margin-top: var(--space-md); color: var(--on-surface-variant);">
+              Levitin’s career before cognitive neuroscience—producing bands in San Francisco and studying under engineers like Mark Needham and Leslie Ann Jones—gives his neuroscience a concrete grounding in rock production. Across the book, four structural traits explain why rock and metal command intense brain-wide synchronization.
+            </p>
+
+            <div class="mechanism-list">
+              <div class="mechanism-item">
+                <h3>1. The Rhythm–Melody Bridge Across Brain Eras</h3>
+                <p>
+                  In Levitin’s view, a strong beat works mainly through the cerebellum, while melody and harmony depend more on the cerebral cortex. He argues that pairing the two helps explain the worldwide popularity of rock, metal, and hip-hop: one song can engage both ancient timing circuits and newer predictive ones.
+                </p>
+              </div>
+              <div class="mechanism-item">
+                <h3>2. Saturated Timbre &amp; Electric Bass–Guitar Fusion</h3>
+                <p>
+                  Timbre (overtone loudness distribution, attack, and flux) has moved to the center of modern musical appreciation. Distorted electric guitars flood the upper harmonic series while electric bass anchors the low end—part of the blended ensemble sound of guitars, bass, drums, and voice that struck acoustician John Pierce when he explored rock music.
+                </p>
+              </div>
+              <div class="mechanism-item">
+                <h3>3. Unfolding Pulse &amp; Heavy Downbeat Payoff</h3>
+                <p>
+                  Many rock and metal anthems, including the Rolling Stones’ “Honky Tonk Women” and AC/DC’s “Back in Black,” establish a sparse pulse before the full band enters. This staged arrival primes cerebellar oscillators and frontal expectations so the full impact lands with maximum reward contrast.
+                </p>
+              </div>
+              <div class="mechanism-item">
+                <h3>4. Studio “Hyperreality” &amp; Spatial Auditory Tricks</h3>
+                <p>
+                  Modern rock and metal recordings exploit millisecond ear-arrival delays, close-miked amp fullness, and multi-echo stereo spaces—effects that suggest spaces and distances no live performance could offer. Levitin calls these “hyperrealities.”
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <aside class="scope-panel" aria-labelledby="scope-heading">
+            <span class="coord-label" style="color: var(--primary);">Epistemic Clarity · Book Boundaries</span>
+            <h3 id="scope-heading">What <em>This Is Your Brain on Music</em> establishes—and what it does not</h3>
+            <p style="font-size: 0.94rem; color: var(--on-surface-variant);">
+              To stay faithful to Levitin’s evidence, this explainer separates demonstrated neurobiological mechanisms from claims that would require separate clinical trials.
+            </p>
+
+            <table class="scope-table">
+              <thead>
+                <tr>
+                  <th>Topic</th>
+                  <th>Scope in Levitin’s Book</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Neural cascade &amp; dopamine</td>
+                  <td>Demonstrated via fMRI effective connectivity (Menon &amp; Levitin 2005), PET chills studies (Blood &amp; Zatorre 1999), and naloxone blockade (Goldstein 1980).</td>
+                </tr>
+                <tr>
+                  <td>Cerebellum &amp; emotion</td>
+                  <td>Supported by Levitin’s fMRI data (music vs. noise), Schmahmann’s cerebellar-limbic findings, and Williams syndrome morphology (Reiss).</td>
+                </tr>
+                <tr>
+                  <td>Rock &amp; heavy metal</td>
+                  <td>Explained through rhythm–melody unity, unfolding downbeat pulse, distorted guitar timbre, and acoustic hyperreality—not tested in isolated metal-only clinical trials.</td>
+                </tr>
+                <tr>
+                  <td>Mental health &amp; therapy</td>
+                  <td>Notes that music elevates mood via dopamine and mentions music therapy’s broad clinical value, but does not report randomized clinical trials of heavy metal for psychiatric disorders.</td>
+                </tr>
+                <tr>
+                  <td>Neuroplasticity</td>
+                  <td>Grounded in Schlaug’s anatomical studies of corpus callosum size and cerebellar gray matter in musicians vs. nonmusicians.</td>
+                </tr>
+              </tbody>
+            </table>
+          </aside>
+        </div>
+
+        <details class="sources-drawer">
+          <summary>
+            <span>Source Grounding &amp; Key Studies Cited in This Is Your Brain on Music</span>
+            <span class="mono-val">+ Inspect</span>
+          </summary>
+          <ul class="sources-list">
+            <li><strong>Levitin, D. J., &amp; Menon, V. (2003)</strong> — fMRI evidence that Brodmann Area 47 helps process musical structure over time.</li>
+            <li><strong>Menon, V., &amp; Levitin, D. J. (2005)</strong> — fMRI connectivity analysis linking music listening to the nucleus accumbens and the wider mesolimbic reward system.</li>
+            <li><strong>Blood, A., &amp; Zatorre, R. J. (1999)</strong> — PET imaging linking intense musical “thrills and chills” to the ventral striatum, amygdala, midbrain, and frontal cortex.</li>
+            <li><strong>Goldstein, A. (1980)</strong> — Early evidence that naloxone can reduce music-induced chills, implicating opioid pathways.</li>
+            <li><strong>Schmahmann, J.</strong> — Anatomical and clinical evidence linking the cerebellum directly to the amygdala, frontal lobes, and emotional regulation.</li>
+            <li><strong>Maess, B., Koelsch, S., Gunter, T. C., &amp; Friederici, A. D. (2001)</strong> — MEG evidence that musical syntax is processed in and around Broca’s area.</li>
+            <li><strong>Schlaug, G.</strong> — Structural neuroimaging demonstrating enlarged anterior corpus callosum and increased cerebellar gray matter in trained musicians.</li>
+            <li><strong>Levitin, D. J., &amp; Cook, P. R. (1996); Halpern, A.</strong> — Memory accuracy studies showing nonmusicians reproduce favorite songs close to exact recorded tempo and pitch.</li>
+            <li><strong>Reiss, A.; Bellugi, U.</strong> — Neurodevelopmental double dissociation between Williams syndrome (enlarged neocerebellum, heightened musicality/sociability) and autism spectrum conditions.</li>
+            <li><strong>Zatorre, R. J.; Peretz, I.; Bregman, A.</strong> — Auditory scene analysis, right-hemisphere melodic contour processing, and pitch-free interval templates in dorsal temporal lobes.</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span class="coord-label">Independent explainer based on This Is Your Brain on Music by Daniel J. Levitin (2006). Not written by, affiliated with, or endorsed by the author or publisher. Text created with Google NotebookLM.</span>
+      <span>Interactive Web Audio &amp; SVG Neuroanatomy Explainer</span>
+    </div>
+  </footer>
+
+  <script>
+    // ═══ DATA: SCROLLYTELLING CASCADE STEPS ══════════════════════════════════
+    const CASCADE_STEPS = [
+      {
+        coord: `STAGE 01 / 06 · FEATURE EXTRACTION`,
+        badge: `Auditory Cortex (A1 & STS)`,
+        title: `1. Ear to Auditory Cortex: Decomposing Pitch, Timbre & Space`,
+        body: `Sound waves strike the eardrum and travel past the basilar membrane, where hair cells fire along a frequency gradient. The primary auditory cortex (A1) maps pitch tonotopically while adjacent temporal regions (superior temporal sulcus and gyrus) parse timbre—the overtone ratios that let us distinguish a distorted electric guitar from a saxophone even on the same note.`,
+        evidence: `Bottom-up processing: parallel neural feature extractors compute pitch, loudness, timbre, and millisecond ear-arrival location.`,
+        mechanism: `Bottom-Up Decomposition`,
+        signal: `Tonotopic A1 + Temporal STS`,
+        outcome: `Pitch, Timbre & Grouping`,
+        litNodes: [`auditory`],
+        litPaths: [`path-ear-a1`]
+      },
+      {
+        coord: `STAGE 02 / 06 · SYNTAX & PREDICTION`,
+        badge: `Frontal Lobes (BA44 / BA47)`,
+        title: `2. Frontal Lobes: Building Cultural Schemas & Anticipation`,
+        body: `Within 150–400 milliseconds of a chord onset, frontal regions near Broca’s area, which overlap with language syntax circuits, check whether the sound matches learned musical grammar. Top-down expectations formed since infancy constantly predict which chord, riff, or downbeat should arrive next.`,
+        evidence: `Maess, Koelsch et al. (2001): MEG places musical syntax near Broca’s area. Levitin & Menon (2003): fMRI implicates BA47 in tracking structure.`,
+        mechanism: `Top-Down Schema Prediction`,
+        signal: `150–400 ms EEG Syntax Wave`,
+        outcome: `Expectation & Tension`,
+        litNodes: [`auditory`, `frontal`],
+        litPaths: [`path-ear-a1`, `path-a1-frontal`]
+      },
+      {
+        coord: `STAGE 03 / 06 · TIMING & EMOTION`,
+        badge: `Cerebellum & Basal Ganglia`,
+        title: `3. The Cerebellum: Direct Ear Wiring & Groove Synchronization`,
+        body: `Some signals from the ear reach the cerebellum without first passing through the auditory cortex. This evolutionarily ancient structure holds 50–80% of the brain’s neurons. Paired with the basal ganglia, its oscillators lock onto pulse and meter while bidirectional tracts to the amygdala and frontal lobes turn subtle groove deviations into delight.`,
+        evidence: `Levitin fMRI + Schmahmann: cerebellum activates to music (not noise) and tracks both beat timing and liking.`,
+        mechanism: `Oscillator Synchronization`,
+        signal: `Direct Ear -> Cerebellar Tracts`,
+        outcome: `Groove, Pulse & Affect`,
+        litNodes: [`cerebellum`, `frontal`],
+        litPaths: [`path-ear-cereb`, `path-cereb-frontal`]
+      },
+      {
+        coord: `STAGE 04 / 06 · MEMORY & MEANING`,
+        badge: `Hippocampus & Amygdala`,
+        title: `4. Hippocampus & Amygdala: Binding Repetition to Feeling`,
+        body: `Sitting side by side deep in the temporal lobe, the hippocampus and amygdala turn unfolding sound into personal meaning. The hippocampus retrieves multiple-trace memories of songs—including exact tempo, key, and vocal nuance—while the amygdala responds intensely to organized musical repetition, tagging it with emotional weight.`,
+        evidence: `Levitin & Cook (1996): nonmusicians sing favorite pop/rock songs remarkably close to recorded tempo and pitch.`,
+        mechanism: `Multiple-Trace Retrieval`,
+        signal: `Hippocampal–Amygdalar Loop`,
+        outcome: `Emotional Memory & Recall`,
+        litNodes: [`frontal`, `hippocampus`, `amygdala`],
+        litPaths: [`path-frontal-limbic`]
+      },
+      {
+        coord: `STAGE 05 / 06 · DOPAMINE PAYOFF`,
+        badge: `Nucleus Accumbens (NAc)`,
+        title: `5. Nucleus Accumbens: The Dopamine & Opioid Reward Peak`,
+        body: `Once frontal prediction and limbic memory evaluate the musical phrase, the mesolimbic reward cascade culminates in the nucleus accumbens. Dopamine release and opioid transmission fire when an anticipated resolution lands—or when a musician delivers a clever, non-threatening surprise—explaining both mood elevation and “thrills and chills.”`,
+        evidence: `Menon & Levitin (2005); Blood & Zatorre (1999); Goldstein (1980) naloxone blockade of musical chills.`,
+        mechanism: `Mesolimbic Reward Cascade`,
+        signal: `Dopamine + Opioid Release`,
+        outcome: `Mood Lift & Thrills`,
+        litNodes: [`frontal`, `amygdala`, `accumbens`, `cerebellum`],
+        litPaths: [`path-frontal-limbic`, `path-limbic-nac`, `path-cereb-frontal`]
+      },
+      {
+        coord: `STAGE 06 / 06 · EMBODIED UNITY`,
+        badge: `Motor Cortex & Mirror System`,
+        title: `6. Motor Cortex & Mirror Neurons: Why Heavy Music Moves the Body`,
+        body: `Even when we sit still, cerebellar timing circuits connect with the motor cortex and with action-planning networks in the frontal lobes. Mirror neurons echo the physical gestures behind a guitar bend or drum hit—and genres like rock and heavy metal unite cerebellar rhythm with cortical melody into full-body entrainment.`,
+        evidence: `Andrew Abbie pathway + Marcelo Wanderley / Bradley Vines gesture studies + neuroplastic motor adaptation.`,
+        mechanism: `Sensorimotor Entrainment`,
+        signal: `Cerebello–Motor–Mirror Loop`,
+        outcome: `Movement & Plasticity`,
+        litNodes: [`cerebellum`, `motor`, `accumbens`, `auditory`],
+        litPaths: [`path-ear-cereb`, `path-cereb-motor`, `path-limbic-nac`]
+      }
+    ];
+
+    // ═══ DATA: INTERACTIVE BRAIN REGION EXPLORER ═════════════════════════════
+    const REGIONS_DATA = [
+      {
+        id: `cerebellum`,
+        name: `Cerebellum & Vermis`,
+        subtitle: `Timing, Groove & Emotional Regulation`,
+        coord: `HINDBRAIN · 50–80% OF BRAIN NEURONS`,
+        accent: `brass`,
+        dotClass: `dot-brass`,
+        tags: [`Movement`, `Mood`, `Neuroplasticity`],
+        role: `Known as the “little brain,” the cerebellum synchronizes internal neural oscillators to musical tempo and meter, coordinates smooth movement, and—as Jeremy Schmahmann’s work indicates—contributes to emotion through connections with the amygdala and frontal lobes.`,
+        evidence: `Levitin’s lab found strong cerebellar activation to music (but not noise) and to liked or familiar songs. Gottfried Schlaug showed trained musicians have larger cerebellums with more gray matter. Allan Reiss found enlarged neocerebellums in musically expressive Williams syndrome.`,
+        heavy: `Heavy rock and metal rely on unmistakable pulse hierarchies and subtle micro-timing push/pull around the beat. Direct inner-ear-to-cerebellum projections respond pre-consciously to driving drums and bass—making heavy groove feel physical before conscious thought intervenes.`
+      },
+      {
+        id: `amygdala`,
+        name: `Amygdala`,
+        subtitle: `Emotional Significance & Repetition`,
+        coord: `LIMBIC SYSTEM · ADJACENT TO HIPPOCAMPUS`,
+        accent: `coral`,
+        dotClass: `dot-coral`,
+        tags: [`Mood`, `Memory`],
+        role: `The cortex’s emotional hub evaluates incoming sound for arousal, urgency, and personal significance. Imaging research, including work from Levitin’s lab, links listening to structured music with amygdala activity.`,
+        evidence: `Blood & Zatorre (1999) identified amygdala engagement during intense musical “thrills and chills.” When we care deeply about a piece—or hear skillful repetition of a motif—neurochemical tagging marks the memory as emotionally vital.`,
+        heavy: `Riff-based rock and heavy metal center on memorable, repeated motifs punctuated by dramatic harmonic or rhythmic shifts. That organized repetition, paired with intense timbre and dynamic contrast, reliably recruits the amygdala’s emotional circuitry.`
+      },
+      {
+        id: `hippocampus`,
+        name: `Hippocampus`,
+        subtitle: `Multiple-Trace Memory & Song Recognition`,
+        coord: `MEDIAL TEMPORAL LOBE · MEMORY CORE`,
+        accent: `mint`,
+        dotClass: `dot-mint`,
+        tags: [`Memory`, `Mood`],
+        role: `Deep in the brain’s core, the hippocampus coordinates encoding and retrieval of musical memories. It pairs with dorsal temporal “calculation centers” (Zatorre) so we store both abstract pitch-interval templates (recognizing a tune in any key) and concrete performance details.`,
+        evidence: `Levitin’s fMRI studies show familiar music activates the hippocampus alongside temporal cortex. Behavioral tests (Levitin & Cook 1996; Halpern) show ordinary listeners recall favorite rock/pop songs at remarkably accurate tempo, key, and vocal inflection—consistent with multiple-trace memory.`,
+        heavy: `Iconic guitar tones, distinctive vocal timbres (from Bruce Springsteen’s rasp to heavy metal screams), and signature hooks create dense, unmistakable memory traces. Hearing even a few notes of a familiar heavy riff can reactivate much of the network that responded when you first heard it.`
+      },
+      {
+        id: `accumbens`,
+        name: `Nucleus Accumbens (NAc)`,
+        subtitle: `Dopamine Release & Reward Cascade`,
+        coord: `VENTRAL STRIATUM · MESOLIMBIC SYSTEM`,
+        accent: `brass`,
+        dotClass: `dot-brass`,
+        tags: [`Dopamine`, `Mood`],
+        role: `Positioned at the heart of the brain’s reward network, the nucleus accumbens modulates dopamine and opioid transmission. In music listening, it does not fire in isolation—it activates after frontal lobe regions have evaluated musical structure and expectation.`,
+        evidence: `Menon & Levitin (2005) used connectivity analysis to show that NAc activity during music listening is linked with dopamine-producing regions. Earlier, Avram Goldstein (1980) reported that naloxone, an opioid blocker, can reduce musical chills.`,
+        heavy: `Heavy genres build prolonged tension—through suspended intros (“Back in Black”), syncopated riffs, or ascending harmonic tension—before releasing into a massive chorus or breakdown. That delayed resolution maximizes frontal prediction payoff and NAc dopamine firing.`
+      },
+      {
+        id: `frontal`,
+        name: `Frontal Cortex (BA44 / BA47)`,
+        subtitle: `Musical Syntax, Schemas & Expectation`,
+        coord: `PREFRONTAL CORTEX · TOP-DOWN CONTROL`,
+        accent: `sky`,
+        dotClass: `dot-sky`,
+        tags: [`Dopamine`, `Memory`, `Neuroplasticity`],
+        role: `Inferior frontal regions (Brodmann areas 44 and 47) and dorsolateral prefrontal cortex track temporal coherence, check chord sequences against learned cultural schemas, and integrate bottom-up sensory features with top-down predictions.`,
+        evidence: `EEG/MEG research (including Maess, Koelsch, Gunter & Friederici 2001) shows structural expectation violations fire within 150–400 ms, regardless of formal music training. Levitin & Menon (2003) showed BA47 tracks structure over time across both music and sign language.`,
+        heavy: `Even listeners who cannot read sheet music become expert listeners by age six, implicitly internalizing rock’s power-chord progressions, modal shifts, and AABA/verse-chorus structures—allowing the frontal lobes to anticipate every turnaround.`
+      },
+      {
+        id: `auditory`,
+        name: `Auditory Cortex (A1 & STS)`,
+        subtitle: `Pitch Mapping & Overtone Timbre`,
+        coord: `TEMPORAL LOBE · FEATURE EXTRACTION`,
+        accent: `sky`,
+        dotClass: `dot-sky`,
+        tags: [`Memory`, `Neuroplasticity`],
+        role: `Primary auditory cortex (A1) maintains a tonotopic pitch map from low to high frequencies, while superior temporal sulcus and gyrus group simultaneous harmonics into unified instruments (timbre) and track pitch intervals.`,
+        evidence: `Damage on the right side of the temporal lobe can impair the ability to follow a melody’s contour (Zatorre; Peretz). Other research associates musical activity with denser dendritic connections in primary auditory cortex, a form of neuroplasticity.`,
+        heavy: `Distorted electric guitars generate complex overtone spectra, sharp attack transients, and high harmonic flux. The auditory cortex fuses those dense partials with bass guitar harmonics into one thick, unified texture.`
+      },
+      {
+        id: `motor`,
+        name: `Motor Cortex & Mirror System`,
+        subtitle: `Bodily Entrainment & Expressive Simulation`,
+        coord: `FRONTAL LOBE · MOTOR STRIP`,
+        accent: `sky`,
+        dotClass: `dot-sky`,
+        tags: [`Movement`, `Neuroplasticity`],
+        role: `Executes rhythmic movement while playing or dancing, receives tactile feedback via the sensory cortex, and—through mirror neurons in frontal/Broca-adjacent areas—internally simulates the physical energy behind sounds we hear.`,
+        evidence: `Studies by Marcelo Wanderley and Bradley Vines show listeners decode musicians’ expressive intent from shoulder, torso, and arm gestures. Motor-skill practice thickens the anterior corpus callosum connecting both hemispheres (Schlaug).`,
+        heavy: `Heavy rock and metal are overtly physical musics—built from power-chord downstrokes, drum fills, and head-nodding grooves. Mirror neurons and motor-cerebellar loops turn passive listening into an embodied urge to move.`
+      }
+    ];
+
+    // ═══ SECTION 1: BUILD SCROLLYTELLING STEPS & ENGINE ══════════════════════
+    function buildCascadeSteps() {
+      const stepsEl = document.getElementById('cascade-steps');
+      if (!stepsEl) return;
+      let html = '';
+      for (let i = 0; i < CASCADE_STEPS.length; i++) {
+        const s = CASCADE_STEPS[i];
+        html += `<div class="step" data-step="${i}">` +
+          `<div class="step-card" role="button" tabindex="0" onclick="activateStep(${i})">` +
+          `<div class="step-meta"><span class="coord-label">${s.coord}</span><span class="badge">${s.badge}</span></div>` +
+          `<h3>${s.title}</h3>` +
+          `<p>${s.body}</p>` +
+          `<div class="step-evidence">${s.evidence}</div>` +
+          `</div></div>`;
+      }
+      stepsEl.innerHTML = html;
+    }
+
+    function renderGraphic(i) {
+      const s = CASCADE_STEPS[i];
+      if (!s) return;
+
+      const coordEl = document.getElementById('atlas-step-coord');
+      const badgeEl = document.getElementById('atlas-active-badge');
+      const mechEl = document.getElementById('tel-mechanism');
+      const sigEl = document.getElementById('tel-signal');
+      const outEl = document.getElementById('tel-outcome');
+      const barEl = document.getElementById('cascade-progress');
+
+      if (coordEl) coordEl.textContent = s.coord;
+      if (badgeEl) badgeEl.textContent = s.badge;
+      if (mechEl) mechEl.textContent = s.mechanism;
+      if (sigEl) sigEl.textContent = s.signal;
+      if (outEl) outEl.textContent = s.outcome;
+      if (barEl) barEl.style.width = ((i + 1) / CASCADE_STEPS.length * 100) + '%';
+
+      const allNodes = document.querySelectorAll('.region-node');
+      allNodes.forEach(function(n) {
+        const r = n.getAttribute('data-region');
+        if (s.litNodes.indexOf(r) !== -1) {
+          n.classList.add('is-highlighted');
+        } else {
+          n.classList.remove('is-highlighted');
+        }
+      });
+
+      const allPaths = document.querySelectorAll('.pathway-active');
+      allPaths.forEach(function(p) {
+        if (s.litPaths.indexOf(p.id) !== -1) {
+          p.classList.add('is-lit');
+        } else {
+          p.classList.remove('is-lit');
+        }
+      });
+    }
+
+    function activateStep(i) {
+      const nodes = document.querySelectorAll('.scrolly .step');
+      nodes.forEach(function(n) { n.classList.remove('is-active'); });
+      if (nodes[i]) nodes[i].classList.add('is-active');
+      renderGraphic(i);
+    }
+
+    function initScrolly() {
+      buildCascadeSteps();
+      activateStep(0);
+
+      const nodes = document.querySelectorAll('.scrolly .step');
+      if (window.scrollama) {
+        const sc = scrollama();
+        sc.setup({ step: '.scrolly .step', offset: 0.52 })
+          .onStepEnter(function(resp) { activateStep(resp.index); });
+        window.addEventListener('resize', sc.resize);
+      } else {
+        const io = new IntersectionObserver(function(entries) {
+          entries.forEach(function(e) {
+            if (e.isIntersecting) {
+              activateStep(parseInt(e.target.getAttribute('data-step'), 10));
+            }
+          });
+        }, { rootMargin: '-42% 0px -42% 0px', threshold: 0 });
+        nodes.forEach(function(n) { io.observe(n); });
+      }
+    }
+
+    // ═══ SECTION 2: BRAIN REGION EXPLORER ════════════════════════════════════
+    function buildRegionSelector() {
+      const listEl = document.getElementById('region-selector-list');
+      if (!listEl) return;
+      let html = '';
+      for (let i = 0; i < REGIONS_DATA.length; i++) {
+        const r = REGIONS_DATA[i];
+        html += `<button type="button" class="region-btn" id="reg-btn-${r.id}" role="tab" aria-selected="false" onclick="selectExplorerRegion('${r.id}', false)">` +
+          `<div><span class="region-btn-title">${r.name}</span><span class="region-btn-sub">${r.subtitle}</span></div>` +
+          `<span class="region-dot ${r.dotClass}" aria-hidden="true"></span>` +
+          `</button>`;
+      }
+      listEl.innerHTML = html;
+    }
+
+    function selectExplorerRegion(regionId, scrollToExplorer) {
+      let found = REGIONS_DATA[0];
+      for (let i = 0; i < REGIONS_DATA.length; i++) {
+        if (REGIONS_DATA[i].id === regionId) {
+          found = REGIONS_DATA[i];
+          break;
+        }
+      }
+
+      const allBtns = document.querySelectorAll('.region-btn');
+      allBtns.forEach(function(b) {
+        b.classList.remove('is-selected');
+        b.setAttribute('aria-selected', 'false');
+      });
+      const activeBtn = document.getElementById('reg-btn-' + found.id);
+      if (activeBtn) {
+        activeBtn.classList.add('is-selected');
+        activeBtn.setAttribute('aria-selected', 'true');
+      }
+
+      const coordEl = document.getElementById('detail-coord');
+      const titleEl = document.getElementById('detail-title');
+      const tagsEl = document.getElementById('detail-tags');
+      const roleEl = document.getElementById('detail-role');
+      const evEl = document.getElementById('detail-evidence');
+      const heavyEl = document.getElementById('detail-heavy');
+
+      if (coordEl) coordEl.textContent = found.coord;
+      if (titleEl) titleEl.textContent = found.name;
+      if (roleEl) roleEl.textContent = found.role;
+      if (evEl) evEl.textContent = found.evidence;
+      if (heavyEl) heavyEl.textContent = found.heavy;
+
+      if (tagsEl) {
+        let tagHtml = '';
+        for (let j = 0; j < found.tags.length; j++) {
+          const t = found.tags[j];
+          let cls = 'badge';
+          if (t === 'Dopamine') cls = 'badge badge-brass';
+          else if (t === 'Memory') cls = 'badge badge-mint';
+          else if (t === 'Mood') cls = 'badge badge-coral';
+          tagHtml += `<span class="${cls}">${t}</span>`;
+        }
+        tagsEl.innerHTML = tagHtml;
+      }
+
+      if (scrollToExplorer) {
+        const explorerEl = document.getElementById('explorer-section');
+        if (explorerEl) explorerEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // Keyboard activation for SVG region nodes
+    function bindSvgKeyboard() {
+      const svgNodes = document.querySelectorAll('.region-node');
+      svgNodes.forEach(function(node) {
+        node.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            const r = node.getAttribute('data-region');
+            if (r) selectExplorerRegion(r, true);
+          }
+        });
+      });
+    }
+
+    // ═══ SECTION 3: WEB AUDIO SYNTHESIS & VISUALIZERS ════════════════════════
+    let audioCtx = null;
+    let grooveRunning = false;
+    let grooveTimer = null;
+    let currentStepIdx = 0;
+    let grooveBpm = 116;
+    let grooveProfile = 'rock';
+    let lastStepTimeMs = 0;
+    let tapDeltas = [];
+
+    let timbrePreset = 'metal';
+    let fundamentalHz = 110;
+    let driveAmount = 0.85;
+
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    // Groove step patterns (16 sixteenth-note steps)
+    // kick, snare, hat, bassNoteMultiplier, offsetMs (human micro-timing)
+    const GROOVE_PATTERNS = {
+      robotic: {
+        label: `Robotic Grid`,
+        kicks:  [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0],
+        snares: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
+        hats:   [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],
+        offsets:[0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
+        note:   `Zero timing deviation: metronomic predictability produces flat, robotic phrasing.`
+      },
+      rock: {
+        label: `Driving Rock 4/4`,
+        kicks:  [1,0,0,0, 0,0,1,0, 1,0,1,0, 0,0,0,0],
+        snares: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,1],
+        hats:   [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],
+        offsets:[0,0,8,0, 12,0,-6,0, 0,0,14,0, 10,0,-8,16],
+        note:   `Strong beats 1 & 3 anchor expectation; subtle push and pull around the beat creates the sense of groove.`
+      },
+      metal: {
+        label: `Syncopated Metal Riff`,
+        kicks:  [1,1,0,1, 0,0,1,1, 0,1,0,0, 1,0,1,0],
+        snares: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,1],
+        hats:   [1,0,1,1, 1,0,1,0, 1,0,1,1, 1,0,1,0],
+        offsets:[0,-10,0,16, 12,0,-12,8, 0,18,0,0, 14,0,-14,20],
+        note:   `Syncopated kick anticipations violate pulse expectations just before heavy snare/downbeat payoffs.`
+      }
+    };
+
+    function buildGrooveSvg() {
+      const pipsGroup = document.getElementById('beat-pips-group');
+      if (!pipsGroup) return;
+      let html = '';
+      for (let i = 0; i < 16; i++) {
+        const x = 18 + i * 29.5;
+        const isStrong = (i % 4 === 0);
+        const r = isStrong ? 9 : 6;
+        const cls = isStrong ? 'beat-pip is-strong' : 'beat-pip';
+        html += `<circle cx="${x}" cy="56" r="${r}" class="${cls}" id="beat-pip-${i}"/>`;
+        if (isStrong) {
+          const beatNum = (i / 4) + 1;
+          html += `<text x="${x - 3}" y="80" class="region-label-svg">${beatNum}</text>`;
+        }
+      }
+      pipsGroup.innerHTML = html;
+      updateGrooveWave(0);
+    }
+
+    function updateGrooveWave(activeStep) {
+      const pat = GROOVE_PATTERNS[grooveProfile] || GROOVE_PATTERNS.rock;
+      const pathEl = document.getElementById('groove-wave-path');
+      const noteEl = document.getElementById('groove-svg-note');
+
+      if (noteEl) noteEl.textContent = pat.note;
+
+      for (let i = 0; i < 16; i++) {
+        const pip = document.getElementById('beat-pip-' + i);
+        if (!pip) continue;
+        pip.classList.remove('is-now', 'is-violated');
+        if (i === activeStep && grooveRunning) {
+          pip.classList.add('is-now');
+          if (Math.abs(pat.offsets[i]) >= 12) {
+            pip.classList.add('is-violated');
+          }
+        }
+      }
+
+      if (pathEl) {
+        let d = 'M 14 138';
+        for (let i = 0; i < 16; i++) {
+          const x = 18 + i * 29.5;
+          const off = pat.offsets[i] || 0;
+          const kickBoost = pat.kicks[i] ? -12 : 0;
+          const snareBoost = pat.snares[i] ? -16 : 0;
+          const activeBoost = (i === activeStep && grooveRunning) ? -10 : 0;
+          const y = 138 - (off * 1.1) + kickBoost + snareBoost + activeBoost;
+          d += ` L ${x} ${Math.max(108, Math.min(162, y))}`;
+        }
+        d += ' L 486 138';
+        pathEl.setAttribute('d', d);
+      }
+    }
+
+    function triggerDrumStep(step) {
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+      const pat = GROOVE_PATTERNS[grooveProfile] || GROOVE_PATTERNS.rock;
+      const offsetSec = (pat.offsets[step] || 0) / 1000;
+      const t = Math.max(ctx.currentTime, ctx.currentTime + 0.02 + offsetSec);
+
+      if (pat.kicks[step]) {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(125, t);
+        osc.frequency.exponentialRampToValueAtTime(42, t + 0.11);
+        gain.gain.setValueAtTime(0.55, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.17);
+
+        // Coupled low guitar/bass chug on heavy metal/rock kicks
+        if (grooveProfile !== 'robotic') {
+          const bassOsc = ctx.createOscillator();
+          const bassGain = ctx.createGain();
+          bassOsc.type = 'sawtooth';
+          bassOsc.frequency.setValueAtTime(grooveProfile === 'metal' ? 82.41 : 110, t);
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(grooveProfile === 'metal' ? 620 : 420, t);
+          bassGain.gain.setValueAtTime(0.14, t);
+          bassGain.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+          bassOsc.connect(filter);
+          filter.connect(bassGain);
+          bassGain.connect(ctx.destination);
+          bassOsc.start(t);
+          bassOsc.stop(t + 0.15);
+        }
+      }
+
+      if (pat.snares[step]) {
+        const bufSize = Math.floor(ctx.sampleRate * 0.12);
+        const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let k = 0; k < bufSize; k++) data[k] = Math.random() * 2 - 1;
+        const noise = ctx.createBufferSource();
+        noise.buffer = buf;
+        const hp = ctx.createBiquadFilter();
+        hp.type = 'bandpass';
+        hp.frequency.setValueAtTime(1400, t);
+        const nGain = ctx.createGain();
+        nGain.gain.setValueAtTime(0.28, t);
+        nGain.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+        noise.connect(hp);
+        hp.connect(nGain);
+        nGain.connect(ctx.destination);
+        noise.start(t);
+      }
+
+      if (pat.hats[step]) {
+        const hOsc = ctx.createOscillator();
+        const hGain = ctx.createGain();
+        hOsc.type = 'square';
+        hOsc.frequency.setValueAtTime(grooveProfile === 'robotic' ? 880 : 1240, t);
+        const hp2 = ctx.createBiquadFilter();
+        hp2.type = 'highpass';
+        hp2.frequency.setValueAtTime(3200, t);
+        hGain.gain.setValueAtTime(0.06, t);
+        hGain.gain.exponentialRampToValueAtTime(0.001, t + 0.04);
+        hOsc.connect(hp2);
+        hp2.connect(hGain);
+        hGain.connect(ctx.destination);
+        hOsc.start(t);
+        hOsc.stop(t + 0.045);
+      }
+    }
+
+    function stepGroove() {
+      if (!grooveRunning) return;
+      lastStepTimeMs = performance.now();
+      triggerDrumStep(currentStepIdx);
+      updateGrooveWave(currentStepIdx);
+      currentStepIdx = (currentStepIdx + 1) % 16;
+      const stepMs = (60000 / grooveBpm) / 4;
+      grooveTimer = setTimeout(stepGroove, stepMs);
+    }
+
+    function toggleGroove() {
+      const btn = document.getElementById('btn-groove-toggle');
+      if (!grooveRunning) {
+        ensureAudioCtx();
+        grooveRunning = true;
+        currentStepIdx = 0;
+        if (btn) btn.textContent = 'Stop Groove';
+        stepGroove();
+      } else {
+        grooveRunning = false;
+        if (grooveTimer) clearTimeout(grooveTimer);
+        if (btn) btn.textContent = 'Start Groove';
+        updateGrooveWave(-1);
+      }
+    }
+
+    function setGrooveProfile(val) {
+      grooveProfile = val;
+      const badge = document.getElementById('groove-mode-badge');
+      const pat = GROOVE_PATTERNS[val] || GROOVE_PATTERNS.rock;
+      if (badge) badge.textContent = pat.label;
+      updateGrooveWave(currentStepIdx);
+    }
+
+    function setTempo(val) {
+      grooveBpm = parseInt(val, 10) || 116;
+      const readout = document.getElementById('tempo-readout');
+      if (readout) readout.textContent = grooveBpm + ' BPM';
+    }
+
+    function recordTap() {
+      const status = document.getElementById('tap-status');
+      if (!status) return;
+      if (!grooveRunning) {
+        status.textContent = `Start the groove first, then tap along to measure cerebellar synchronization.`;
+        return;
+      }
+      const now = performance.now();
+      tapDeltas.push(now);
+      if (tapDeltas.length > 5) tapDeltas.shift();
+      if (tapDeltas.length >= 2) {
+        let sum = 0;
+        for (let i = 1; i < tapDeltas.length; i++) {
+          sum += (tapDeltas[i] - tapDeltas[i - 1]);
+        }
+        const avgMs = sum / (tapDeltas.length - 1);
+        const estBpm = Math.round(60000 / avgMs);
+        const diff = estBpm - grooveBpm;
+        const sign = diff >= 0 ? '+' : '';
+        status.textContent = `Your tap pace: ~${estBpm} BPM (${sign}${diff} BPM vs. ${grooveBpm} BPM internal pulse).`;
+      } else {
+        status.textContent = `First beat locked—tap 2–3 more times to compare your internal timekeeper.`;
+      }
+    }
+
+    // ═══ BENCH B: HARMONIC OVERTONES & DISTORTION ════════════════════════════
+    const TIMBRE_PROFILES = {
+      sine:      { label: `Pure Sine`,       drive: 0.0, weights: [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] },
+      clean:     { label: `Clean Guitar`,    drive: 0.3, weights: [1.0, 0.52, 0.28, 0.14, 0.08, 0.04, 0.02, 0.01] },
+      overdrive: { label: `Rock Crunch`,     drive: 0.62, weights: [1.0, 0.78, 0.64, 0.45, 0.32, 0.22, 0.14, 0.09] },
+      metal:     { label: `Distorted Electric`, drive: 0.85, weights: [1.0, 0.92, 0.86, 0.74, 0.62, 0.52, 0.42, 0.34] }
+    };
+
+    function getHarmonicWeights() {
+      const base = TIMBRE_PROFILES[timbrePreset] || TIMBRE_PROFILES.metal;
+      const out = [];
+      for (let i = 0; i < 8; i++) {
+        if (i === 0) {
+          out.push(1.0);
+        } else {
+          const scaled = Math.min(1.0, base.weights[i] * (0.25 + driveAmount * 0.95));
+          out.push(scaled);
+        }
+      }
+      return out;
+    }
+
+    function renderHarmonicSpectrum() {
+      const group = document.getElementById('harmonics-bars-group');
+      const statusEl = document.getElementById('timbre-status');
+      if (!group) return;
+      const weights = getHarmonicWeights();
+      let html = '';
+      const freqList = [];
+      for (let i = 0; i < 8; i++) {
+        const mult = i + 1;
+        const hz = Math.round(fundamentalHz * mult);
+        freqList.push(hz);
+        const x = 32 + i * 56;
+        const barW = 34;
+        const maxH = 108;
+        const h = Math.max(3, Math.round(weights[i] * maxH));
+        const y = 146 - h;
+        const cls = i === 0 ? 'harm-bar harm-bar-fund' : 'harm-bar';
+        html += `<rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="2" class="${cls}"/>` +
+          `<text x="${x + 4}" y="164" class="region-label-svg">${mult}f</text>` +
+          `<text x="${x + 2}" y="${y - 5}" class="region-label-svg">${hz}Hz</text>`;
+      }
+      group.innerHTML = html;
+      if (statusEl) {
+        statusEl.textContent = `Fundamental ${fundamentalHz.toFixed(1)} Hz fused with overtones at ${freqList.slice(1).join(', ')} Hz.`;
+      }
+    }
+
+    function synthesizeNote(freq, startOffset, durationSec) {
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+      const t = ctx.currentTime + startOffset;
+      const weights = getHarmonicWeights();
+
+      const master = ctx.createGain();
+      master.gain.setValueAtTime(0.001, t);
+      master.gain.linearRampToValueAtTime(0.24, t + 0.012);
+      master.gain.exponentialRampToValueAtTime(0.001, t + durationSec);
+
+      // Gentle waveshaper when drive > 0.25
+      if (driveAmount > 0.25 && timbrePreset !== 'sine') {
+        const shaper = ctx.createWaveShaper();
+        const k = driveAmount * 28;
+        const nSamples = 256;
+        const curve = new Float32Array(nSamples);
+        for (let i = 0; i < nSamples; i++) {
+          const x = (i * 2) / nSamples - 1;
+          curve[i] = ((3 + k) * x * 20 * (Math.PI / 180)) / (Math.PI + k * Math.abs(x));
+        }
+        shaper.curve = curve;
+        shaper.connect(master);
+        master.connect(ctx.destination);
+
+        for (let i = 0; i < 8; i++) {
+          if (weights[i] <= 0.02) continue;
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq * (i + 1), t);
+          g.gain.setValueAtTime(weights[i] * 0.22, t);
+          osc.connect(g);
+          g.connect(shaper);
+          osc.start(t);
+          osc.stop(t + durationSec + 0.02);
+        }
+      } else {
+        master.connect(ctx.destination);
+        for (let i = 0; i < 8; i++) {
+          if (weights[i] <= 0.02) continue;
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq * (i + 1), t);
+          g.gain.setValueAtTime(weights[i] * 0.26, t);
+          osc.connect(g);
+          g.connect(master);
+          osc.start(t);
+          osc.stop(t + durationSec + 0.02);
+        }
+      }
+    }
+
+    function playTimbreSample() {
+      synthesizeNote(fundamentalHz, 0.02, 0.9);
+    }
+
+    function playPowerRiff() {
+      // Root -> Minor 3rd -> Perfect 4th -> Root (classic heavy riff contour)
+      synthesizeNote(fundamentalHz, 0.02, 0.35);
+      synthesizeNote(fundamentalHz * 1.189, 0.32, 0.32);
+      synthesizeNote(fundamentalHz * 1.335, 0.62, 0.35);
+      synthesizeNote(fundamentalHz * 1.5, 0.96, 0.65);
+    }
+
+    function setTimbrePreset(val) {
+      timbrePreset = val;
+      const p = TIMBRE_PROFILES[val] || TIMBRE_PROFILES.metal;
+      driveAmount = p.drive;
+      const badge = document.getElementById('timbre-mode-badge');
+      const slider = document.getElementById('drive-slider');
+      const readout = document.getElementById('drive-readout');
+      if (badge) badge.textContent = p.label;
+      if (slider) slider.value = Math.round(driveAmount * 100);
+      if (readout) readout.textContent = Math.round(driveAmount * 100) + '%';
+      renderHarmonicSpectrum();
+    }
+
+    function setFundamental(val) {
+      fundamentalHz = parseFloat(val) || 110;
+      renderHarmonicSpectrum();
+    }
+
+    function setDrive(val) {
+      const pct = parseInt(val, 10) || 0;
+      driveAmount = pct / 100;
+      const readout = document.getElementById('drive-readout');
+      if (readout) readout.textContent = pct + '%';
+      renderHarmonicSpectrum();
+    }
+
+    // ═══ INIT ════════════════════════════════════════════════════════════════
+    document.addEventListener('DOMContentLoaded', function() {
+      initScrolly();
+      buildRegionSelector();
+      selectExplorerRegion('cerebellum', false);
+      bindSvgKeyboard();
+      buildGrooveSvg();
+      renderHarmonicSpectrum();
+    });
+  </script>
+</body>
+</html>
